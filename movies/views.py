@@ -5,11 +5,16 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status, generics
 from rest_framework.views import APIView
+from drf_spectacular.utils import extend_schema, extend_schema_view
 
 # Create your views here.
 
 # GENERICS KULLANARAK
 
+@extend_schema_view(
+    get = extend_schema(summary="Filmlerin bilgisini getirir", tags=["Movies"]),
+    post = extend_schema(summary="Yeni film eklenir", tags=["Movies"])
+)
 class MovieListAPIView(generics.ListCreateAPIView):
     queryset = Movie.objects.all()
 
@@ -20,6 +25,12 @@ class MovieListAPIView(generics.ListCreateAPIView):
         return MovieCreateSerializer
 
 
+@extend_schema_view(
+    get = extend_schema(summary="Belirli filmin bilgisini getirir", tags=["Movies"]),
+    put = extend_schema(summary="Belirli bir filmi günceller", tags=["Movies"]),
+    patch = extend_schema(summary="Belirli bir filmi parçalı olarak günceller", tags=["Movies"]),
+    delete = extend_schema(summary="Belirli birfilmi siler", tags=["Movies"]),
+)
 class MovieDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Movie.objects.all()
 
